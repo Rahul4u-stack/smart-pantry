@@ -1,4 +1,4 @@
-# Deployment Guide — Hosting Your Calorie Estimator for Free
+# Deployment Guide — Hosting Your Smart Pantry for Free
 
 This guide walks you through putting your app on the internet so anyone can use it — completely free.
 
@@ -20,15 +20,15 @@ Make sure:
 
 1. Go to [github.com](https://github.com) and create a free account if needed
 2. Click the **+** button → **New repository**
-3. Name it `calorie-estimator`, leave it Public, click **Create repository**
-4. In your terminal, from inside the `calorie-estimator/` folder, run:
+3. Name it `smart-pantry`, leave it Public, click **Create repository**
+4. In your terminal, from inside the `smart-pantry/` folder, run:
 
 ```bash
 git init
 git add .
 git commit -m "Initial commit"
 git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/calorie-estimator.git
+git remote add origin https://github.com/YOUR_USERNAME/smart-pantry.git
 git push -u origin main
 ```
 
@@ -54,7 +54,7 @@ Replace `YOUR_USERNAME` with your actual GitHub username.
 ### Step 3 — Connect Your GitHub Repo
 
 1. Click **Connect account** next to GitHub (if not already connected)
-2. Find your `calorie-estimator` repository in the list
+2. Find your `smart-pantry` repository in the list
 3. Click **Connect**
 
 ### Step 4 — Configure the Service
@@ -63,7 +63,7 @@ Fill in the settings as follows:
 
 | Setting | Value |
 |---|---|
-| **Name** | `calorie-estimator-backend` (or any name you like) |
+| **Name** | `smart-pantry-backend` (or any name you like) |
 | **Region** | Choose the one closest to you |
 | **Branch** | `main` |
 | **Root Directory** | `backend` |
@@ -93,7 +93,7 @@ Render will now build and deploy your backend. This takes about 2–5 minutes th
 Once the deployment finishes (you'll see a green **Live** badge), copy your backend URL. It will look like:
 
 ```
-https://calorie-estimator-backend.onrender.com
+https://smart-pantry-backend.onrender.com
 ```
 
 **Save this URL — you will need it in Part 2.**
@@ -113,7 +113,7 @@ https://calorie-estimator-backend.onrender.com
 ### Step 2 — Import Your Repository
 
 1. Once logged in, you will see the dashboard. Click **Add New...** → **Project**
-2. Find your `calorie-estimator` repository and click **Import**
+2. Find your `smart-pantry` repository and click **Import**
 
 ### Step 3 — Configure the Project
 
@@ -129,7 +129,7 @@ Still on the configuration screen, expand the **Environment Variables** section:
 
 | Name | Value |
 |---|---|
-| `VITE_API_URL` | `https://calorie-estimator-backend.onrender.com` |
+| `VITE_API_URL` | `https://smart-pantry-backend.onrender.com` |
 
 Replace the value with the actual URL you copied from Render in Part 1.
 
@@ -146,7 +146,7 @@ Vercel will build your frontend. This takes about 1–2 minutes.
 When the deployment finishes, Vercel will show you a URL like:
 
 ```
-https://calorie-estimator.vercel.app
+https://smart-pantry.vercel.app
 ```
 
 Click it — your app is now live on the internet!

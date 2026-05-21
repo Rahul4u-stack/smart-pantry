@@ -1,4 +1,4 @@
-# Calorie Estimator
+# Smart Pantry
 
 A web app that uses AI (Claude Vision) to estimate the calories in your food — just take a photo!
 
@@ -35,8 +35,8 @@ Before you begin, make sure you have the following installed on your computer:
 If you cloned this from GitHub:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/calorie-estimator.git
-cd calorie-estimator
+git clone https://github.com/YOUR_USERNAME/smart-pantry.git
+cd smart-pantry
 ```
 
 ### Step 2 — Set Up the Backend
@@ -106,7 +106,7 @@ Upload a photo of food and click "Estimate Calories" — that's it!
 ## Project Structure
 
 ```
-calorie-estimator/
+smart-pantry/
 ├── backend/           # Python Flask API
 │   ├── app.py         # Main server file
 │   ├── requirements.txt
