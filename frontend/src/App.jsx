@@ -1,6 +1,12 @@
 import { useState, useRef, useCallback } from 'react';
+import heic2any from 'heic2any';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5001';
+
+function isHeic(file) {
+  const name = file.name.toLowerCase();
+  return name.endsWith('.heic') || name.endsWith('.heif') || file.type === 'image/heic' || file.type === 'image/heif';
+}
 
 export default function App() {
   const [selectedFile, setSelectedFile] = useState(null);
@@ -12,18 +18,31 @@ export default function App() {
 
   const fileInputRef = useRef(null);
 
-  const processFile = (file) => {
+  const processFile = async (file) => {
     if (!file) return;
 
-    if (!file.type.startsWith('image/')) {
-      setError('Please upload a valid image file (JPG, PNG, WEBP, etc.)');
+    const validType = file.type.startsWith('image/') || isHeic(file);
+    if (!validType) {
+      setError('Please upload a valid image file (JPG, PNG, WEBP, HEIC, etc.)');
+      return;
+    }
+
+    setResult(null);
+    setError(null);
+
+    if (isHeic(file)) {
+      try {
+        const blob = await heic2any({ blob: file, toType: 'image/jpeg', quality: 0.85 });
+        const convertedFile = new File([blob], file.name.replace(/\.heic$/i, '.jpg').replace(/\.heif$/i, '.jpg'), { type: 'image/jpeg' });
+        setSelectedFile(convertedFile);
+        setImagePreview(URL.createObjectURL(blob));
+      } catch {
+        setError('Could not process HEIC image. Please try a JPG or PNG instead.');
+      }
       return;
     }
 
     setSelectedFile(file);
-    setResult(null);
-    setError(null);
-
     const reader = new FileReader();
     reader.onloadend = () => setImagePreview(reader.result);
     reader.readAsDataURL(file);
@@ -138,7 +157,7 @@ export default function App() {
               <div className="upload-icon">📷</div>
               <p className="upload-primary">Drag &amp; drop your food photo here</p>
               <p className="upload-secondary">or <span className="upload-link">click to browse</span></p>
-              <p className="upload-hint">Supports JPG, PNG, WEBP, GIF</p>
+              <p className="upload-hint">Supports JPG, PNG, WEBP, GIF, HEIC</p>
             </div>
           )}
         </div>
